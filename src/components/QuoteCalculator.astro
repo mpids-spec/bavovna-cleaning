@@ -1,0 +1,188 @@
+---
+interface Props {
+	variant?: "standalone" | "hero";
+}
+
+const { variant = "standalone" } = Astro.props;
+
+interface ServiceRate {
+	name: string;
+	description: string;
+	rate1?: number;
+	rate2?: number;
+	custom?: boolean;
+}
+
+const services: ServiceRate[] = [
+	{
+		name: "Move-In / Move-Out Cleaning",
+		description: "A deep reset for move day — every room, every corner.",
+		rate1: 60,
+		rate2: 120,
+	},
+	{
+		name: "Deep Cleaning",
+		description: "A thorough top-to-bottom clean for homes that need extra care.",
+		rate1: 55,
+		rate2: 110,
+	},
+	{
+		name: "Regular Cleaning",
+		description: "Consistent upkeep that keeps your home fresh week to week.",
+		rate1: 45,
+		rate2: 90,
+	},
+	{
+		name: "Post-Construction Cleaning",
+		description: "Dust, debris & residue removed after renovation work.",
+		custom: true,
+	},
+	{
+		name: "Carpet & Upholstery",
+		description: "Steam cleaning that lifts stains and refreshes fabric.",
+		custom: true,
+	},
+];
+
+const cardClass =
+	variant === "hero"
+		? "rounded-3xl border border-white/40 bg-brand-background/95 p-7 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-md"
+		: "rounded-3xl border border-brand-primary/10 bg-white p-8 shadow-[0_4px_20px_rgba(74,107,138,0.08)]";
+
+const uid = Math.random().toString(36).slice(2, 9);
+const serviceId = `quote-service-${uid}`;
+const hoursId = `quote-hours-${uid}`;
+---
+
+<div data-quote-calculator class={cardClass}>
+	<label class="block font-body text-sm font-semibold text-slate-700" for={serviceId}>Service Type</label>
+	<select
+		data-role="service-select"
+		id={serviceId}
+		class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+	>
+		{services.map((service, index) => <option value={index}>{service.name}</option>)}
+	</select>
+	<p data-role="service-description" class="mt-2 font-body text-sm text-slate-500">{services[0].description}</p>
+
+	<div data-role="cleaner-row" class="mt-6">
+		<p class="font-body text-sm font-semibold text-slate-700">Number of Cleaners</p>
+		<div class="mt-2 flex gap-2 rounded-full bg-brand-blush/50 p-1">
+			<button type="button" data-role="cleaner-option" data-value="1" class="flex-1 rounded-full px-4 py-2 font-body text-sm font-medium transition active:scale-95">
+				1 Cleaner
+			</button>
+			<button type="button" data-role="cleaner-option" data-value="2" class="flex-1 rounded-full px-4 py-2 font-body text-sm font-medium transition active:scale-95">
+				2 Cleaners
+			</button>
+		</div>
+	</div>
+
+	<div data-role="hours-row" class="mt-6">
+		<div class="flex items-center justify-between">
+			<label class="font-body text-sm font-semibold text-slate-700" for={hoursId}>Estimated Hours</label>
+			<span class="font-body text-sm font-semibold text-brand-primary"><span data-role="hours-value">3</span> hrs</span>
+		</div>
+		<input
+			data-role="hours-input"
+			id={hoursId}
+			type="range"
+			min="1"
+			max="8"
+			step="0.5"
+			value="3"
+			class="mt-3 h-2 w-full cursor-pointer accent-brand-primary"
+		/>
+	</div>
+
+	<p data-role="custom-message" hidden class="mt-6 font-body text-sm italic text-slate-600">
+		This service is quoted based on the size and condition of your space. Reach out for a free custom quote.
+	</p>
+
+	<div data-role="result-row" class="mt-6 rounded-2xl bg-brand-blush/40 px-5 py-4 text-center">
+		<p data-role="result" class="font-body text-2xl font-semibold text-brand-primary">Estimated: $180</p>
+		<p class="mt-1 font-body text-xs text-slate-500">This is an estimate. Final price confirmed after a quick call.</p>
+	</div>
+
+	<a
+		data-role="cta"
+		href="#contact"
+		class="mt-7 flex items-center justify-center rounded-full bg-brand-primary px-8 py-3.5 font-body text-sm font-semibold text-white shadow-[0_8px_24px_rgba(74,107,138,0.3)] transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_12px_28px_rgba(74,107,138,0.35)]"
+	>
+		Book This Clean
+	</a>
+</div>
+
+<script is:inline define:vars={{ services }}>
+	function initCalculator(root) {
+		const select = root.querySelector('[data-role="service-select"]');
+		const descriptionEl = root.querySelector('[data-role="service-description"]');
+		const hoursInput = root.querySelector('[data-role="hours-input"]');
+		const hoursValue = root.querySelector('[data-role="hours-value"]');
+		const cleanerButtons = root.querySelectorAll('[data-role="cleaner-option"]');
+		const cleanerRow = root.querySelector('[data-role="cleaner-row"]');
+		const hoursRow = root.querySelector('[data-role="hours-row"]');
+		const resultRow = root.querySelector('[data-role="result-row"]');
+		const resultEl = root.querySelector('[data-role="result"]');
+		const customMessageEl = root.querySelector('[data-role="custom-message"]');
+		const ctaEl = root.querySelector('[data-role="cta"]');
+
+		let selectedCleanerCount = 1;
+
+		function currentService() {
+			return services[Number(select.value)];
+		}
+
+		function setCleanerCount(count) {
+			selectedCleanerCount = count;
+			cleanerButtons.forEach((btn) => {
+				const isActive = Number(btn.dataset.value) === count;
+				btn.classList.toggle("bg-brand-primary", isActive);
+				btn.classList.toggle("text-white", isActive);
+				btn.classList.toggle("text-slate-600", !isActive);
+				btn.setAttribute("aria-pressed", String(isActive));
+			});
+			update();
+		}
+
+		function update() {
+			const service = currentService();
+			descriptionEl.textContent = service.description;
+
+			if (service.custom) {
+				cleanerRow.hidden = true;
+				hoursRow.hidden = true;
+				resultRow.hidden = true;
+				customMessageEl.hidden = false;
+				ctaEl.textContent = "Request a Custom Quote";
+				return;
+			}
+
+			cleanerRow.hidden = false;
+			hoursRow.hidden = false;
+			resultRow.hidden = false;
+			customMessageEl.hidden = true;
+			ctaEl.textContent = "Book This Clean";
+
+			const rate = selectedCleanerCount === 1 ? service.rate1 : service.rate2;
+			const hours = Number(hoursInput.value);
+			resultEl.textContent = `Estimated: $${Math.round(rate * hours)}`;
+		}
+
+		select.addEventListener("change", () => {
+			window.dispatchEvent(new CustomEvent("service-selected", { detail: currentService().name }));
+		});
+
+		select.addEventListener("change", update);
+		hoursInput.addEventListener("input", () => {
+			hoursValue.textContent = hoursInput.value;
+			update();
+		});
+		cleanerButtons.forEach((btn) => {
+			btn.addEventListener("click", () => setCleanerCount(Number(btn.dataset.value)));
+		});
+
+		setCleanerCount(1);
+	}
+
+	document.querySelectorAll("[data-quote-calculator]").forEach(initCalculator);
+</script>

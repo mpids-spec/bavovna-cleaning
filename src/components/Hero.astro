@@ -1,0 +1,62 @@
+---
+import QuoteCalculator from "./QuoteCalculator.astro";
+
+const trustBadges = ["★ 5.0 Google Rated", "Registered & Insured", "Calgary-based"];
+---
+
+<section id="hero" class="relative flex min-h-[100svh] items-center overflow-hidden">
+	<img
+		src="/images/hero-living-room.jpg"
+		alt="Bright, freshly cleaned living room in a Calgary condo with skyline view"
+		width="2400"
+		height="1339"
+		loading="eager"
+		class="absolute inset-0 h-full w-full object-cover object-[20%_center] md:object-center"
+	/>
+	<div class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_0%,rgba(0,0,0,0.55)_60%)]"></div>
+	<div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-brand-background sm:h-56"></div>
+
+	<div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-28 lg:grid-cols-2 lg:gap-16 lg:py-32">
+		<div class="mx-auto flex max-w-xl flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
+			<h1 class="font-heading text-4xl leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.4)] sm:text-6xl">
+				Calgary's Trusted Home Cleaning
+			</h1>
+			<p class="mt-5 max-w-xl font-body text-lg text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.4)]">
+				Move-out, deep, carpet &amp; regular cleaning by a registered, 5-star rated team.
+			</p>
+
+			<div class="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
+				<a
+					href="#quote"
+					class="flex items-center justify-center rounded-full bg-brand-primary px-8 py-3.5 font-body text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] lg:hidden"
+				>
+					Calculate My Price
+				</a>
+				<a
+					href="#contact"
+					class="hidden items-center justify-center rounded-full bg-brand-primary px-8 py-3.5 font-body text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] lg:flex"
+				>
+					Get a Free Quote
+				</a>
+				<a
+					href="#services"
+					class="flex items-center justify-center rounded-full border-2 border-white bg-transparent px-8 py-3.5 font-body text-sm font-semibold text-white transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:bg-white hover:text-brand-primary"
+				>
+					View Our Services
+				</a>
+			</div>
+
+			<ul class="mt-6 flex flex-wrap items-center justify-center gap-3 font-body text-sm font-medium text-white lg:justify-start">
+				{trustBadges.map((badge) => (
+					<li class="rounded-full bg-[rgba(0,0,0,0.35)] px-4 py-2 text-white">
+						{badge}
+					</li>
+				))}
+			</ul>
+		</div>
+
+		<div class="hidden lg:block">
+			<QuoteCalculator variant="hero" />
+		</div>
+	</div>
+</section>

@@ -1,0 +1,157 @@
+---
+interface Service {
+	name: string;
+	description: string;
+	photo: string;
+	rate1?: string;
+	rate2?: string;
+	customPricing?: string;
+}
+
+const services: Service[] = [
+	{
+		name: "Move-In / Move-Out Cleaning",
+		description: "A deep reset for move day — every room, every corner.",
+		photo: "/images/services/move-out.jpg",
+		rate1: "$60/hr",
+		rate2: "$120/hr",
+	},
+	{
+		name: "Deep Cleaning",
+		description: "A thorough top-to-bottom clean for homes that need extra care.",
+		photo: "/images/services/deep-cleaning.jpg",
+		rate1: "$55/hr",
+		rate2: "$110/hr",
+	},
+	{
+		name: "Regular Cleaning",
+		description: "Consistent upkeep that keeps your home fresh week to week.",
+		photo: "/images/services/regular-cleaning.jpg",
+		rate1: "$45/hr",
+		rate2: "$90/hr",
+	},
+	{
+		name: "Post-Construction Cleaning",
+		description: "Dust, debris & residue removed after renovation work.",
+		photo: "/images/services/post-construction.jpg",
+		customPricing: "Pricing depends on the size and condition of the property",
+	},
+	{
+		name: "Carpet & Upholstery",
+		description: "Steam cleaning that lifts stains and refreshes fabric.",
+		photo: "/images/services/carpet-upholstery.jpg",
+		customPricing: "Pricing depends on size and scope of work",
+	},
+];
+---
+
+<section id="services" data-reveal class="relative overflow-hidden px-6 py-24">
+	<div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-accent/25 blur-3xl"></div>
+	<div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-brand-blush/40 blur-3xl"></div>
+	<div class="relative mx-auto max-w-6xl">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="font-heading text-3xl text-brand-primary sm:text-4xl">Services &amp; Rates</h2>
+			<p class="mt-4 font-body text-slate-600">
+				Honest, transparent pricing — no surprises. Choose the service that fits your space.
+			</p>
+		</div>
+
+		<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+			{services.map((service, index) => (
+				<div
+					class:list={[
+						"flex flex-col overflow-hidden rounded-3xl border border-brand-primary/10 bg-white shadow-[0_4px_20px_rgba(74,107,138,0.08)] transition hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(74,107,138,0.15)] lg:col-span-2",
+						index === 3 && "lg:col-start-2",
+						index === 4 && "lg:col-start-4",
+					]}
+				>
+					<div class="relative aspect-[4/3] w-full bg-brand-blush">
+						<img
+							data-service-photo
+							src={service.photo}
+							alt={service.name}
+							width="1200"
+							height="896"
+							loading="lazy"
+							class="h-full w-full object-cover"
+						/>
+						<div
+							data-service-photo-fallback
+							hidden
+							class="absolute inset-0 flex-col items-center justify-center gap-1 p-4 text-center font-body text-xs text-brand-primary"
+						>
+							<span>Photo coming soon</span>
+						</div>
+					</div>
+
+					<div class="flex flex-1 flex-col p-7">
+						<h3 class="font-heading text-xl text-slate-800">{service.name}</h3>
+						<p class="mt-2 flex-1 font-body text-sm text-slate-600">{service.description}</p>
+
+						{service.customPricing ? (
+							<p class="mt-5 font-body text-sm italic text-brand-primary">{service.customPricing}</p>
+						) : (
+							<div class="mt-5 flex gap-4 border-t border-brand-primary/10 pt-4">
+								<div>
+									<p class="font-body text-lg font-semibold text-brand-primary">{service.rate1}</p>
+									<p class="font-body text-xs text-slate-500">1 cleaner</p>
+								</div>
+								<div>
+									<p class="font-body text-lg font-semibold text-brand-primary">{service.rate2}</p>
+									<p class="font-body text-xs text-slate-500">2 cleaners</p>
+								</div>
+							</div>
+						)}
+
+						<a
+							href="#contact"
+							data-service-select={service.name}
+							class="mt-5 inline-flex items-center gap-1 font-body text-sm font-semibold text-brand-primary transition hover:gap-2"
+						>
+							Get a Quote for This
+							<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</a>
+					</div>
+				</div>
+			))}
+		</div>
+
+		<div class="mt-14 flex justify-center">
+			<a
+				href="#contact"
+				class="flex items-center justify-center rounded-full bg-brand-primary px-8 py-3.5 font-body text-sm font-semibold text-white shadow-[0_8px_24px_rgba(74,107,138,0.3)] transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_12px_28px_rgba(74,107,138,0.35)]"
+			>
+				Get a Free Quote
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-service-select]").forEach((el) => {
+		el.addEventListener("click", () => {
+			const service = el.dataset.serviceSelect;
+			if (service) window.dispatchEvent(new CustomEvent("service-selected", { detail: service }));
+		});
+	});
+
+	document.querySelectorAll<HTMLImageElement>("[data-service-photo]").forEach((img) => {
+		const fallback = img.nextElementSibling as HTMLElement | null;
+
+		function showFallback() {
+			img.classList.add("hidden");
+			if (fallback) {
+				fallback.hidden = false;
+				fallback.classList.add("flex");
+			}
+		}
+
+		if (img.complete && img.naturalWidth === 0) {
+			showFallback();
+		} else {
+			img.addEventListener("error", showFallback);
+		}
+	});
+</script>

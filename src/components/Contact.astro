@@ -1,0 +1,205 @@
+---
+const serviceOptions = [
+	"Move-In / Move-Out Cleaning",
+	"Deep Cleaning",
+	"Regular Cleaning",
+	"Post-Construction Cleaning",
+	"Carpet & Upholstery",
+];
+---
+
+<section id="contact" data-reveal class="relative overflow-hidden scroll-mt-24 px-6 py-24">
+	<div aria-hidden="true" class="pointer-events-none absolute -left-32 -top-16 h-96 w-96 rounded-full bg-brand-accent/20 blur-3xl"></div>
+	<div aria-hidden="true" class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand-blush/40 blur-3xl"></div>
+	<div class="relative mx-auto max-w-6xl">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="font-heading text-3xl text-brand-primary sm:text-4xl">Get Your Free Quote</h2>
+			<p class="mt-4 font-body text-slate-600">
+				Tell us a bit about your space and we'll get back to you with a personalized quote.
+			</p>
+		</div>
+
+		<div class="mt-14 grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
+			<div class="rounded-3xl border border-brand-primary/10 bg-white p-8 shadow-[0_4px_20px_rgba(74,107,138,0.08)]">
+				<form data-contact-form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="flex flex-col gap-5">
+					<input type="hidden" name="form-name" value="contact" />
+					<p class="hidden">
+						<label>Don't fill this out if you're human: <input name="bot-field" /></label>
+					</p>
+
+					<div>
+						<label for="contact-name" class="block font-body text-sm font-semibold text-slate-700">Name</label>
+						<input
+							id="contact-name"
+							name="name"
+							type="text"
+							required
+							class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+						/>
+					</div>
+
+					<div class="grid gap-5 sm:grid-cols-2">
+						<div>
+							<label for="contact-email" class="block font-body text-sm font-semibold text-slate-700">Email</label>
+							<input
+								id="contact-email"
+								name="email"
+								type="email"
+								required
+								class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+							/>
+						</div>
+						<div>
+							<label for="contact-phone" class="block font-body text-sm font-semibold text-slate-700">Phone</label>
+							<input
+								id="contact-phone"
+								name="phone"
+								type="tel"
+								required
+								class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+							/>
+						</div>
+					</div>
+
+					<div>
+						<label for="contact-service" class="block font-body text-sm font-semibold text-slate-700">Service Type</label>
+						<select
+							id="contact-service"
+							name="service"
+							required
+							class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+						>
+							<option value="">Select a service</option>
+							{serviceOptions.map((option) => <option value={option}>{option}</option>)}
+						</select>
+					</div>
+
+					<div>
+						<label for="contact-message" class="block font-body text-sm font-semibold text-slate-700">Message</label>
+						<textarea
+							id="contact-message"
+							name="message"
+							rows="4"
+							class="mt-2 w-full rounded-xl border border-brand-primary/20 bg-brand-background px-4 py-3 font-body text-sm text-slate-800 transition focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/15"
+						></textarea>
+					</div>
+
+					<button
+						type="submit"
+						data-contact-submit
+						class="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-primary px-8 py-3.5 font-body text-sm font-semibold text-white shadow-[0_8px_24px_rgba(74,107,138,0.3)] transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_12px_28px_rgba(74,107,138,0.35)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-[0_8px_24px_rgba(74,107,138,0.3)]"
+					>
+						<svg
+							data-contact-spinner
+							viewBox="0 0 24 24"
+							class="hidden h-4 w-4 animate-spin"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" opacity="0.25" />
+							<path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+						</svg>
+						<span data-contact-submit-label>Request My Free Quote</span>
+					</button>
+
+					<p data-contact-error hidden role="alert" class="font-body text-sm text-red-600">
+						Something went wrong sending your request — please try again or reach out on Instagram.
+					</p>
+				</form>
+
+				<div data-contact-success hidden role="status" aria-live="polite" class="flex-col items-center gap-3 py-10 text-center">
+					<span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-blush text-brand-primary">
+						<svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</span>
+					<p class="font-heading text-xl text-brand-primary">Thank you!</p>
+					<p class="font-body text-sm text-slate-600">
+						We've received your request and will reach out shortly with your free quote.
+					</p>
+				</div>
+			</div>
+
+			<div class="flex flex-col gap-6">
+				<div class="rounded-3xl border border-brand-primary/10 bg-white p-7 shadow-[0_4px_20px_rgba(74,107,138,0.08)]">
+					<h3 class="font-heading text-lg text-brand-primary">Direct Contact</h3>
+					<ul class="mt-4 flex flex-col gap-3 font-body text-sm text-slate-700">
+						<li>Email: <a href="mailto:hello@example.com" class="transition hover:text-brand-primary">hello@example.com</a></li>
+						<li>
+							<a
+								href="https://www.instagram.com/"
+								target="_blank"
+								rel="noopener"
+								class="transition hover:text-brand-primary"
+							>
+								Instagram: @example
+							</a>
+						</li>
+						<li>Serving Calgary, Alberta.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-3xl border border-brand-primary/10 bg-white p-7 text-center shadow-[0_4px_20px_rgba(74,107,138,0.08)]">
+					<h3 class="font-heading text-lg text-brand-primary">Prefer to Book Directly?</h3>
+					<p class="mt-2 font-body text-sm text-slate-600">Email us and we'll find a time that works for you.</p>
+					<a
+						href="mailto:hello@example.com"
+						class="mt-5 inline-flex items-center justify-center rounded-full border-2 border-brand-primary px-8 py-3 font-body text-sm font-semibold text-brand-primary transition hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:bg-brand-primary hover:text-white"
+					>
+						Email Us to Book
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+	const successEl = document.querySelector<HTMLElement>("[data-contact-success]");
+	const errorEl = document.querySelector<HTMLElement>("[data-contact-error]");
+	const serviceSelect = document.getElementById("contact-service") as HTMLSelectElement | null;
+	const submitBtn = document.querySelector<HTMLButtonElement>("[data-contact-submit]");
+	const spinner = document.querySelector<HTMLElement>("[data-contact-spinner]");
+	const submitLabel = document.querySelector<HTMLElement>("[data-contact-submit-label]");
+
+	window.addEventListener("service-selected", (event) => {
+		const service = (event as CustomEvent<string>).detail;
+		if (!serviceSelect || !service) return;
+		const matches = Array.from(serviceSelect.options).some((option) => option.value === service);
+		if (matches) serviceSelect.value = service;
+	});
+
+	function setSubmitting(isSubmitting: boolean) {
+		if (submitBtn) submitBtn.disabled = isSubmitting;
+		spinner?.classList.toggle("hidden", !isSubmitting);
+		if (submitLabel) submitLabel.textContent = isSubmitting ? "Sending..." : "Request My Free Quote";
+	}
+
+	form?.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (errorEl) errorEl.hidden = true;
+		setSubmitting(true);
+
+		const formData = new FormData(form);
+
+		try {
+			const response = await fetch("/", {
+				method: "POST",
+				headers: { "Content-Type": "application/x-www-form-urlencoded" },
+				body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+			});
+
+			if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+
+			form.hidden = true;
+			if (successEl) {
+				successEl.hidden = false;
+				successEl.classList.add("flex");
+			}
+		} catch {
+			if (errorEl) errorEl.hidden = false;
+			setSubmitting(false);
+		}
+	});
+</script>

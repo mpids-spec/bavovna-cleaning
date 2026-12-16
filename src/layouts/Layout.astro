@@ -1,0 +1,115 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Bavovna Cleaning — Calgary's Trusted Home Cleaning",
+	description = "Professional home cleaning in Calgary, Alberta — move-in/move-out, deep cleaning, regular cleaning, and carpet & upholstery care. Registered, insured, 5-star rated. Get your free quote today.",
+} = Astro.props;
+
+// TODO: confirm this once the domain is purchased & the site is deployed (Phase 10) — see ROADMAP.md
+const siteUrl = "https://bavovnacleaning.ca";
+const ogImage = `${siteUrl}/images/hero-living-room.jpg`;
+
+const localBusinessSchema = {
+	"@context": "https://schema.org",
+	"@type": "LocalBusiness",
+	name: "Bavovna Cleaning",
+	image: ogImage,
+	url: siteUrl,
+	description,
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Calgary",
+		addressRegion: "AB",
+		addressCountry: "CA",
+	},
+	areaServed: "Calgary, Alberta",
+	priceRange: "$45-$120",
+	aggregateRating: {
+		"@type": "AggregateRating",
+		ratingValue: "5.0",
+		reviewCount: "19",
+	},
+	sameAs: ["https://www.instagram.com/", "#"],
+};
+---
+
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#4a6b8a" />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={siteUrl} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+		<!-- Font loading for design tokens set up in Phase 0 -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<noscript>
+			<style>
+				[data-reveal] {
+					opacity: 1 !important;
+					transform: none !important;
+				}
+			</style>
+		</noscript>
+	</head>
+	<body class="bg-brand-background font-body text-slate-800">
+		<a href="#main" class="skip-link">Skip to content</a>
+		<Header />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+		revealItems.forEach((el) => el.classList.add("is-visible"));
+	} else {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+		);
+
+		revealItems.forEach((el) => observer.observe(el));
+	}
+</script>

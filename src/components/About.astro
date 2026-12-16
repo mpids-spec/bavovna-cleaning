@@ -1,0 +1,50 @@
+---
+---
+
+<section id="about" data-reveal class="relative scroll-mt-24 overflow-hidden bg-white px-6 py-24">
+	<div aria-hidden="true" class="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-brand-accent/20 blur-3xl"></div>
+	<div class="relative mx-auto grid max-w-6xl gap-6 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-4">
+		<h2 class="font-heading text-3xl text-brand-primary sm:text-4xl lg:col-start-2 lg:row-start-1">About Us</h2>
+
+		<div class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl bg-brand-blush lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:mx-0">
+			<img
+				id="owner-photo"
+				src="/assets/owner.jpg"
+				alt="Owner of Bavovna Cleaning"
+				width="1080"
+				height="1350"
+				loading="lazy"
+				class="h-full w-full object-cover"
+			/>
+			<div
+				id="owner-photo-fallback"
+				class="absolute inset-0 hidden flex-col items-center justify-center gap-2 p-6 text-center font-body text-sm text-brand-primary"
+			>
+				<span>Photo coming soon</span>
+			</div>
+		</div>
+
+		<div class="space-y-4 font-body text-slate-600 lg:col-start-2 lg:row-start-2">
+			<p>Sample text: the owner's personal story is shown here on the client version of the site.</p>
+		</div>
+	</div>
+</section>
+
+<script>
+	const photo = document.getElementById("owner-photo");
+	const fallback = document.getElementById("owner-photo-fallback");
+
+	function showFallback() {
+		photo?.classList.add("hidden");
+		fallback?.classList.remove("hidden");
+		fallback?.classList.add("flex");
+	}
+
+	if (photo instanceof HTMLImageElement) {
+		if (photo.complete && photo.naturalWidth === 0) {
+			showFallback();
+		} else {
+			photo.addEventListener("error", showFallback);
+		}
+	}
+</script>
